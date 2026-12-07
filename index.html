@@ -3,185 +3,334 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Micheal Bielefeld | Hardware Validation & Operations Leader</title>
+  <title>Micheal Bielefeld | Hardware Validation, Critical Ops &amp; Technical Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-primary: #0f172a;
-      --bg-secondary: #1e293b;
-      --bg-card: #162032;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --border: #334155;
+      --bg-base: #070b14;
+      --bg-surface: rgba(15, 23, 42, 0.72);
+      --bg-surface-hover: rgba(30, 41, 59, 0.85);
+      --text-main: #f8fafc;
+      --text-dim: #94a3b8;
+      --text-body: #cbd5e1;
+      --emerald: #10b981;
+      --cyan: #06b6d4;
+      --glow-emerald: rgba(16, 185, 129, 0.25);
+      --glow-cyan: rgba(6, 182, 212, 0.2);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-bright: rgba(16, 185, 129, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+    /* Subtle Engineering Circuit Grid + Ambient Glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.12), transparent 42%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      pointer-events: none;
+      z-index: -1;
+    }
 
-    /* Navbar */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Sticky Frosted Navbar */
     .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.78);
       border-bottom: 1px solid var(--border);
-      padding: 1.2rem 0;
     }
     .navbar .container {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      height: 68px;
     }
     .nav-brand {
+      font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
-      color: var(--text-primary);
+      font-size: 1rem;
+      color: var(--text-main);
       text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
     }
-    .nav-links { display: flex; gap: 1.5rem; }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .nav-links { display: flex; gap: 1.75rem; align-items: center; }
     .nav-links a {
-      color: var(--text-secondary);
+      color: var(--text-dim);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
+      transition: color 0.2s ease;
     }
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover { color: var(--emerald); }
 
-    /* Hero */
-    .hero { padding: 4rem 0 3.5rem; }
-    .hero-badge {
-      display: inline-block;
-      background-color: rgba(16, 185, 129, 0.12);
-      color: var(--accent);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 0.3rem 0.85rem;
+    /* Hero Section */
+    .hero { padding: 5rem 0 4rem; }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.38rem 0.95rem;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.4rem;
     }
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-size: clamp(2.5rem, 6vw, 4rem);
       font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 0.65rem;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 0.85rem;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .hero-subtitle {
-      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 1.15rem;
+    .hero-role {
+      font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+      font-weight: 700;
+      margin-bottom: 1.35rem;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .hero-description {
+    .hero-bio {
       max-width: 740px;
-      color: var(--text-secondary);
-      font-size: 1.04rem;
-      margin-bottom: 1.85rem;
+      color: var(--text-body);
+      font-size: 1.06rem;
+      margin-bottom: 2.15rem;
     }
-    .hero-actions {
+
+    /* Buttons */
+    .btn-group {
       display: flex;
       flex-wrap: wrap;
       gap: 0.85rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 3.25rem;
     }
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 0.72rem 1.3rem;
-      border-radius: 8px;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 10px;
       font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
     }
-    .btn-primary { background-color: var(--accent); color: #06281e; }
-    .btn-primary:hover { background-color: var(--accent-hover); color: #ffffff; }
-    .btn-secondary {
-      background-color: var(--bg-secondary);
-      color: var(--text-primary);
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #031b14;
+      box-shadow: 0 0 24px var(--glow-emerald);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 30px rgba(16, 185, 129, 0.45);
+    }
+    .btn-glass {
+      background: var(--bg-surface);
+      color: var(--text-main);
       border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
     }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-glass:hover {
+      border-color: var(--border-bright);
+      background: var(--bg-surface-hover);
+      color: var(--emerald);
+      transform: translateY(-2px);
+    }
 
-    /* Metrics Strip */
-    .hero-metrics {
+    /* Telemetry Metrics Bar */
+    .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 1rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
     }
-    .metric-card {
-      background-color: var(--bg-secondary);
+    .metric-box {
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .metric-value { font-size: 1.35rem; font-weight: 800; color: var(--text-primary); }
-    .metric-label { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem; }
+    .metric-box:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-3px);
+    }
+    .metric-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+    .metric-num span { color: var(--emerald); }
+    .metric-desc { font-size: 0.86rem; color: var(--text-dim); }
 
     /* Sections */
-    section.content-section {
-      padding: 3.25rem 0;
+    .section {
+      padding: 4rem 0;
       border-top: 1px solid var(--border);
     }
-    .section-title {
-      font-size: 1.65rem;
-      font-weight: 700;
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
       margin-bottom: 0.4rem;
     }
-    .section-lead {
-      color: var(--text-muted);
-      margin-bottom: 1.75rem;
+    .section-heading {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .section-sub {
+      color: var(--text-dim);
+      max-width: 640px;
+      margin-bottom: 2.25rem;
       font-size: 0.98rem;
     }
 
-    /* Cards Grid */
-    .grid-2 {
+    /* Cards */
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.35rem;
     }
     .card {
-      background-color: var(--bg-card);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.65rem;
+      backdrop-filter: blur(12px);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      border-color: var(--border-bright);
+      background: var(--bg-surface-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .card-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+      width: fit-content;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      color: var(--text-main);
+    }
+    .card p {
+      color: var(--text-body);
+      font-size: 0.93rem;
+      margin-bottom: 1rem;
+    }
+    .card ul {
+      padding-left: 1.15rem;
+      color: var(--text-dim);
+      font-size: 0.89rem;
+      margin-bottom: 1.1rem;
+    }
+    .card li { margin-bottom: 0.4rem; }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--text-dim);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    /* Credentials Bar */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .cred-item {
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.4rem;
+      padding: 1.2rem;
     }
-    .card-tag {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-    .card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; }
-    .card p { color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 0.85rem; }
-    .card ul { padding-left: 1.15rem; color: var(--text-secondary); font-size: 0.9rem; }
-    .card li { margin-bottom: 0.35rem; }
+    .cred-title { font-weight: 700; font-size: 0.98rem; color: var(--text-main); margin-bottom: 0.25rem; }
+    .cred-org { font-size: 0.85rem; color: var(--emerald); font-family: 'JetBrains Mono', monospace; }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 2rem 0;
+      padding: 2.25rem 0;
       text-align: center;
-      color: var(--text-muted);
+      color: var(--text-dim);
       font-size: 0.88rem;
     }
 
     @media (max-width: 640px) {
       .nav-links { display: none; }
-      .hero { padding: 2.75rem 0 2.5rem; }
+      .hero { padding: 3.25rem 0 2.75rem; }
     }
   </style>
 </head>
@@ -189,126 +338,165 @@
 
   <header class="navbar">
     <div class="container">
-      <a href="#" class="nav-brand">MICHEAL BIELEFELD</a>
+      <a href="#" class="nav-brand">
+        <span class="status-dot"></span>
+        MICHEAL.BIELEFELD
+      </a>
       <nav class="nav-links">
         <a href="#projects">Case Studies</a>
-        <a href="#skills">Skills</a>
+        <a href="#skills">Capabilities</a>
         <a href="#credentials">Credentials</a>
         <a href="mailto:Bielefeld.Micheal@gmail.com">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <div class="container">
-      <!-- Hero -->
-      <div class="hero">
-        <span class="hero-badge">Iowa City, IA &bull; Open to Relocation &bull; Associate CETa</span>
-        <h1>Micheal Bielefeld</h1>
-        <p class="hero-subtitle">Hardware Validation, Critical Operations &amp; Technical Team Leader</p>
-        <p class="hero-description">
-          I bridge hands-on electrical and RF hardware debugging with multi-site P&amp;L and team leadership.
-          With 4+ years in mission-critical aerospace qualification and 5+ years leading retail and
-          technical operations, I solve complex system failures, protect uptime, and build practical Linux and AI workflows.
-        </p>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-pill">IOWA CITY, IA &bull; OPEN TO RELOCATION &bull; ASSOCIATE CETa</div>
+      <h1>Micheal Bielefeld</h1>
+      <div class="hero-role">Hardware Validation, Critical Operations &amp; Technical Team Leader</div>
+      <p class="hero-bio">
+        I bridge hands-on electrical and RF hardware debugging with multi-site P&amp;L and team leadership.
+        With 4+ years in mission-critical aerospace qualification and 5+ years leading retail and technical operations,
+        I isolate root causes fast, protect uptime, and build practical Linux and AI workflows.
+      </p>
 
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View Case Studies</a>
-          <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
-          <a href="https://github.com/michealbielefeld" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
-          <a href="./assets/resume-engineering.pdf" download class="btn btn-secondary">Resume (Hardware / Tech)</a>
-          <a href="./assets/resume-operations.pdf" download class="btn btn-secondary">Resume (Operations / Facilities)</a>
-          <a href="mailto:Bielefeld.Micheal@gmail.com" class="btn btn-secondary">Email Me</a>
-        </div>
-
-        <div class="hero-metrics">
-          <div class="metric-card">
-            <div class="metric-value">~$12M</div>
-            <div class="metric-label">Field Troubleshooting Savings</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">2.5 Weeks</div>
-            <div class="metric-label">777X Qualification Recovery (1.5-Yr Delay)</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">+23–34%</div>
-            <div class="metric-label">Store Net Profit Lift (~$300K Yr 1)</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">Up to 15</div>
-            <div class="metric-label">Direct Staff &amp; Interns Led / Mentored</div>
-          </div>
-        </div>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">Explore Case Studies &darr;</a>
+        <a href="https://www.linkedin.com/in/michealbielefeld/" target="_blank" rel="noopener noreferrer" class="btn btn-glass">LinkedIn &nearr;</a>
+        <a href="https://github.com/bielefeldmicheal" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub &nearr;</a>
+        <a href="./assets/resume-engineering.pdf" download class="btn btn-glass">Resume: Hardware / Tech &darr;</a>
+        <a href="./assets/resume-operations.pdf" download class="btn btn-glass">Resume: Operations / Facilities &darr;</a>
+        <a href="mailto:Bielefeld.Micheal@gmail.com" class="btn btn-glass">Email Me</a>
       </div>
 
-      <!-- Case Studies -->
-      <section id="projects" class="content-section">
-        <h2 class="section-title">Selected Case Studies &amp; Projects</h2>
-        <p class="section-lead">High-impact engineering qualification, operational turnarounds, and Linux/IoT systems.</p>
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-num"><span>~$12M</span></div>
+          <div class="metric-desc">Field troubleshooting methodology savings</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num"><span>2.5</span> Wks</div>
+          <div class="metric-desc">777X qualification recovery (1.5-yr delay)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num"><span>+34%</span></div>
+          <div class="metric-desc">Peak store net profit lift (~$300K Yr 1)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num"><span>15+</span></div>
+          <div class="metric-desc">Direct staff, managers &amp; interns led</div>
+        </div>
+      </div>
+    </section>
 
-        <div class="grid-2">
-          <article class="card">
-            <span class="card-tag">Aerospace Qualification &amp; Debug</span>
+    <!-- Case Studies -->
+    <section id="projects" class="section">
+      <div class="section-eyebrow">// 01. Proven Impact</div>
+      <h2 class="section-heading">Case Studies &amp; Technical Builds</h2>
+      <p class="section-sub">Real-world hardware qualification turnarounds, embedded Linux builds, and multi-site operational leadership.</p>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <span class="card-badge">AEROSPACE QUALIFICATION &amp; DEBUG</span>
             <h3>777X Program Recovery &amp; Red Team Leadership</h3>
-            <p>Led DO-160 environmental/vibration qualification and root-cause electrical debug on mission-critical avionic fiber optic switches, displays, and power subsystems at Collins Aerospace.</p>
+            <p>Owned DO-160 environmental/vibration qualification and first-principles electrical debug on mission-critical avionic fiber optic switches, displays, and power systems at Collins Aerospace.</p>
             <ul>
-              <li>Recovered a 777X MKP DCP qualification delayed 1.5 years to completion in ~2.5 weeks.</li>
-              <li>Designed a field troubleshooting methodology credited with ~$12M in savings.</li>
-              <li>Led multi-week cross-functional Red Teams with Safety, Production, and OEM partners to prevent recalls and protect continuous production.</li>
+              <li>Compressed a 777X MKP DCP qualification delayed 1.5 years to completion in ~2.5 weeks.</li>
+              <li>Architected a field troubleshooting protocol credited with ~$12M in savings.</li>
+              <li>Led multi-week cross-functional Red Teams with Safety, Production, and OEM partners to prevent recalls.</li>
             </ul>
-          </article>
+          </div>
+          <div class="tech-tags">
+            <span class="tag">DO-160</span>
+            <span class="tag">Fiber Optics</span>
+            <span class="tag">Power &amp; Grounding</span>
+            <span class="tag">Root-Cause Debug</span>
+          </div>
+        </article>
 
-          <article class="card">
-            <span class="card-tag">Linux &amp; Embedded IoT</span>
+        <article class="card">
+          <div>
+            <span class="card-badge">LINUX &amp; EMBEDDED IOT</span>
             <h3>Magic Mirror &amp; Discord API Accessibility Platform</h3>
             <p>Engineered a custom Linux single-board computer (SBC) smart display and communication system supporting a Washington nonprofit assisting veterans with hearing and medical disabilities.</p>
             <ul>
               <li>Integrated Discord API for secure, low-latency nurse-to-veteran messaging.</li>
-              <li>Designed privacy-aligned human-machine interaction (HMI) workflows tailored to users training with service dogs.</li>
+              <li>Built privacy-aligned human-machine interaction (HMI) workflows tailored to users training with service dogs.</li>
             </ul>
-          </article>
+          </div>
+          <div class="tech-tags">
+            <span class="tag">Linux SBC</span>
+            <span class="tag">Discord API</span>
+            <span class="tag">Embedded HMI</span>
+            <span class="tag">IoT Systems</span>
+          </div>
+        </article>
 
-          <article class="card">
-            <span class="card-tag">Multi-Site Operations &amp; P&amp;L</span>
+        <article class="card">
+          <div>
+            <span class="card-badge">MULTI-SITE OPERATIONS &amp; P&amp;L</span>
             <h3>Retail Category Turnaround &amp; GTM Execution</h3>
             <p>Directed full store P&amp;L, inventory forecasting, and vendor invoicing at GameStop before scaling launch playbooks across multiple district locations at Verizon.</p>
             <ul>
-              <li>Increased store net profit by 23–34% (~$300K in year one) via targeted inventory sourcing and team coaching.</li>
-              <li>Supervised and cross-trained teams of 8 to 15 associates and incoming managers while managing network, IT, and facility escalations.</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <span class="card-tag">RF Characterization &amp; PCB Fab</span>
-            <h3>Front-End RF Validation &amp; Multi-Layer PCB Processing</h3>
-            <p>Combined bench-level RF characterization at Skyworks Solutions with end-to-end multi-layer printed circuit board manufacturing at TTM Technologies.</p>
-            <ul>
-              <li>Defined acceptance criteria and test flows for consumer front-end RF boards/chips to meet flagship Apple contract milestones.</li>
-              <li>Cross-trained across CNC drilling, X-ray layer registration inspection, and wet-process chemical lab operations.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <!-- Skills -->
-      <section id="skills" class="content-section">
-        <h2 class="section-title">Technical &amp; Leadership Toolkit</h2>
-        <p class="section-lead">Core capabilities across lab validation, critical infrastructure, and team operations.</p>
-
-        <div class="grid-2">
-          <div class="card">
-            <span class="card-tag">Hardware &amp; Lab Validation</span>
-            <h3>Diagnostics, Instrumentation &amp; Standards</h3>
-            <ul>
-              <li>High-bandwidth oscilloscopes, vector network &amp; spectrum analyzers, signal generators, power meters</li>
-              <li>Power supply &amp; grounding fault isolation, fiber optic network switches, rack &amp; harness fabrication</li>
-              <li>DO-160 environmental/vibration testing, QTP/PTR redlining, SVN &amp; SAP configuration control</li>
+              <li>Grew store net profit 23–34% (~$300K in year one) via targeted inventory sourcing and team coaching.</li>
+              <li>Supervised and cross-trained teams of 8 to 15 staff while managing network, IT, and facility escalations.</li>
             </ul>
           </div>
+          <div class="tech-tags">
+            <span class="tag">Full P&amp;L</span>
+            <span class="tag">GTM Strategy</span>
+            <span class="tag">Vendor Management</span>
+            <span class="tag">Team Leadership</span>
+          </div>
+        </article>
 
-          <div class="card">
-            <span class="card-tag">Operations, EHS &amp; AI Workflows</span>
-            <h3>Leadership, Compliance &amp; Modern Tooling</h3>
+        <article class="card">
+          <div>
+            <span class="card-badge">RF VALIDATION &amp; PCB FAB</span>
+            <h3>Front-End RF Characterization &amp; Multi-Layer PCB Fab</h3>
+            <p>Combined bench-level RF characterization at Skyworks Solutions with end-to-end multi-layer printed circuit board manufacturing at TTM Technologies.</p>
+            <ul>
+              <li>Defined acceptance criteria and test flows for consumer front-end RF boards/chips to meet Apple contract milestones.</li>
+              <li>Cross-trained across CNC drilling, X-ray layer registration inspection, and wet-process chemical lab operations.</li>
+            </ul>
+          </div>
+          <div class="tech-tags">
+            <span class="tag">VNA / Spectrum</span>
+            <span class="tag">RF RX/TX</span>
+            <span class="tag">X-Ray PCB Inspection</span>
+            <span class="tag">Wet Lab</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section id="skills" class="section">
+      <div class="section-eyebrow">// 02. Technical &amp; Operational Stack</div>
+      <h2 class="section-heading">Core Capabilities</h2>
+      <p class="section-sub">Hands-on lab instrumentation paired with safety compliance, budgeting, and modern AI tooling.</p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div>
+            <span class="card-badge">HARDWARE &amp; LAB INSTRUMENTATION</span>
+            <h3>Diagnostics, Bring-Up &amp; Test Systems</h3>
+            <ul>
+              <li>High-bandwidth oscilloscopes, vector network &amp; spectrum analyzers, signal generators, power meters</li>
+              <li>Power supply &amp; grounding fault isolation, fiber optic network switches, custom rack &amp; harness builds</li>
+              <li>DO-160 environmental/vibration stress testing, QTP/PTR redlining, SVN &amp; SAP configuration control</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-badge">OPERATIONS, EHS &amp; AI WORKFLOWS</span>
+            <h3>Leadership, Compliance &amp; Automation</h3>
             <ul>
               <li>Direct supervision (teams up to 15), cross-training, intern mentorship, and cross-functional Red Teams</li>
               <li>Full P&amp;L ownership, vendor quotes &amp; invoicing, capital repair work orders, OSHA &amp; Lockout/Tagout (LOTO) audits</li>
@@ -316,26 +504,43 @@
             </ul>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Credentials -->
-      <section id="credentials" class="content-section">
-        <h2 class="section-title">Education &amp; Certifications</h2>
-        <div class="card">
-          <ul>
-            <li><strong>Electrical Engineering Technology</strong> — Kirkwood Community College (GPA: 3.5)</li>
-            <li><strong>Associate CETa</strong> — ETA International</li>
-            <li><strong>Safety &amp; Compliance</strong> — OSHA &amp; Lockout/Tagout (LOTO) Trained</li>
-            <li><strong>AI &amp; Computing</strong> — Fundamentals of Deep Learning (NVIDIA) &bull; Maximize Productivity With AI Tools (Google / Coursera)</li>
-          </ul>
+    <!-- Credentials -->
+    <section id="credentials" class="section">
+      <div class="section-eyebrow">// 03. Education &amp; Licenses</div>
+      <h2 class="section-heading">Credentials &amp; Certifications</h2>
+      <p class="section-sub">Formal electrical engineering foundation backed by industry safety and AI certifications.</p>
+
+      <div class="cred-grid">
+        <div class="cred-item">
+          <div class="cred-title">Electrical Engineering Technology</div>
+          <div class="cred-org">Kirkwood Community College &bull; GPA 3.5</div>
         </div>
-      </section>
-    </div>
+        <div class="cred-item">
+          <div class="cred-title">Associate CETa</div>
+          <div class="cred-org">ETA International</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-title">OSHA &amp; Lockout/Tagout (LOTO)</div>
+          <div class="cred-org">Safety &amp; Lab Compliance Trained</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-title">Fundamentals of Deep Learning</div>
+          <div class="cred-org">NVIDIA Deep Learning Institute</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-title">Maximize Productivity With AI Tools</div>
+          <div class="cred-org">Google / Coursera</div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container">
-      &copy; 2026 Micheal Bielefeld &bull; Built and hosted on GitHub Pages
+      &copy; 2026 Micheal Bielefeld &bull; Iowa City, IA &bull; Hosted on GitHub Pages
     </div>
   </footer>
 
