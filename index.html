@@ -18,7 +18,6 @@
       --emerald: #10b981;
       --cyan: #06b6d4;
       --glow-emerald: rgba(16, 185, 129, 0.25);
-      --glow-cyan: rgba(6, 182, 212, 0.2);
       --border: rgba(148, 163, 184, 0.16);
       --border-bright: rgba(16, 185, 129, 0.45);
     }
@@ -35,7 +34,6 @@
       position: relative;
     }
 
-    /* Subtle Engineering Circuit Grid + Ambient Glow */
     body::before {
       content: "";
       position: fixed;
@@ -52,7 +50,6 @@
 
     .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
 
-    /* Sticky Frosted Navbar */
     .navbar {
       position: sticky;
       top: 0;
@@ -100,7 +97,6 @@
     }
     .nav-links a:hover { color: var(--emerald); }
 
-    /* Hero Section */
     .hero { padding: 5rem 0 4rem; }
     .hero-pill {
       display: inline-flex;
@@ -141,7 +137,6 @@
       margin-bottom: 2.15rem;
     }
 
-    /* Buttons */
     .btn-group {
       display: flex;
       flex-wrap: wrap;
@@ -181,7 +176,6 @@
       transform: translateY(-2px);
     }
 
-    /* Telemetry Metrics Bar */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -209,7 +203,6 @@
     .metric-num span { color: var(--emerald); }
     .metric-desc { font-size: 0.86rem; color: var(--text-dim); }
 
-    /* Sections */
     .section {
       padding: 4rem 0;
       border-top: 1px solid var(--border);
@@ -235,7 +228,6 @@
       font-size: 0.98rem;
     }
 
-    /* Cards */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -305,7 +297,6 @@
       border-radius: 5px;
     }
 
-    /* Credentials Bar */
     .cred-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -367,8 +358,7 @@
         <a href="#projects" class="btn btn-primary">Explore Case Studies &darr;</a>
         <a href="https://www.linkedin.com/in/michealbielefeld/" target="_blank" rel="noopener noreferrer" class="btn btn-glass">LinkedIn &nearr;</a>
         <a href="https://github.com/bielefeldmicheal" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub &nearr;</a>
-        <a href="./assets/resume-engineering.pdf" download class="btn btn-glass">Resume: Hardware / Tech &darr;</a>
-        <a href="./assets/resume-operations.pdf" download class="btn btn-glass">Resume: Operations / Facilities &darr;</a>
+        <a href="./portfolio/assets/Micheal_Bielefeld_Resume.pdf" download="Micheal_Bielefeld_Resume.pdf" class="btn btn-glass">Download Resume &darr;</a>
         <a href="mailto:Bielefeld.Micheal@gmail.com" class="btn btn-glass">Email Me</a>
       </div>
 
