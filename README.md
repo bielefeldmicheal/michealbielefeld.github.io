@@ -20,4 +20,6 @@ Technical operations and hardware validation leader with 4+ years of mission-cri
 
 ## Repository Structure
 * `index.html` — Responsive single-page portfolio site hosted via GitHub Pages.
-* `assets/` — Privacy-sanitized PDF resumes for Hardware/Engineering and Operations/Facilities roles.
+* `assets/` — Privacy-sanitized PDF resumes:
+* [Download Resume —](./assets/Micheal_Bielefeld_Resume.pdf)
+  
